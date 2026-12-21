@@ -14,7 +14,7 @@ uint8_t fn_close(fn_handle_t handle)
         return FN_ERR_NOT_FOUND;
     }
 
-    if (close_file((uint8_t)handle) != 0) {
+    if (bbc_close_file((uint8_t)handle) != 0) {
         return FN_ERR_IO;
     }
 

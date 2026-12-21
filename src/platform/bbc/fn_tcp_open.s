@@ -15,7 +15,7 @@
 
         .import __fn_initialized
         .import _fn_bbc_open_name
-        .import _osfind
+        .import _bbc_osfind
         .import _fn_bbc_claim_channel
         .import pusha, pushax, pushwysp, addysp
         .importzp c_sp, ptr1, ptr2, tmp1, tmp2
@@ -160,7 +160,7 @@ next_place:
         jsr     pusha
         lda     #<_fn_bbc_open_name
         ldx     #>_fn_bbc_open_name
-        jsr     _osfind
+        jsr     _bbc_osfind
         cmp     #0                      ; OSFIND flags do not describe A
         beq     io_error
         sta     tmp1

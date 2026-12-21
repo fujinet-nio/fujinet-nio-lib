@@ -1,7 +1,7 @@
         .export _fn_bbc_claim_channel
 
         .import __fn_sessions
-        .import _close_file
+        .import _bbc_close_file
         .import _fn_find_free_slot
         .import popax
         .import return0
@@ -67,7 +67,7 @@ no_handles:
         iny
         sta     (ptr1),y
         lda     tmp1
-        jsr     _close_file
+        jsr     _bbc_close_file
         lda     #FN_ERR_NO_HANDLES
         ldx     #$00
         rts

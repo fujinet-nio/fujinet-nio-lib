@@ -18,7 +18,7 @@
         .import _fn_open
         .import _fn_bbc_open_flags
         .import _fn_bbc_arm_open_url
-        .import _osfind
+        .import _bbc_osfind
         .import _fn_bbc_claim_channel
         .import pusha, pushwysp, addysp
         .importzp c_sp
@@ -129,7 +129,7 @@ long_open:
         jsr     pusha
         lda     #<long_sentinel
         ldx     #>long_sentinel
-        jsr     _osfind
+        jsr     _bbc_osfind
         cmp     #0                      ; OSFIND's return flags do not describe A
         beq     io_error
         sta     work_byte

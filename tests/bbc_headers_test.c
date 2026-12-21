@@ -15,7 +15,7 @@ uint8_t fn_bbc_osword78(uint8_t *b) {
     return 0;
 }
 int fn_bbc_open_flags(uint8_t m) {return m==FN_METHOD_GET ? 0x40 : -1;}
-unsigned char osfind(unsigned char mode,const char *name) {
+unsigned char bbc_osfind(unsigned char mode,const char *name) {
     assert(mode==0x40 && !strcmp(name,"://\r"));++opens;return fail_open ? 0 : 0x15;
 }
 uint8_t fn_bbc_claim_channel(fn_handle_t *h,unsigned char ch){*h=ch;return 0;}

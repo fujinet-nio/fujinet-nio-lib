@@ -49,7 +49,7 @@ uint8_t __fastcall__ fn_bbc_open_headers(fn_bbc_http_open_t *r)
     block[4]=(uint8_t)at;block[5]=(uint8_t)(at>>8);
     result=fn_bbc_osword78(block);
     if(result)return FN_ERR_UNSUPPORTED;
-    channel=osfind((uint8_t)mode,"://\r");
+    channel=bbc_osfind((uint8_t)mode,"://\r");
     /* Cancel even when OSFIND failed before consuming the one-shot pointer. */
     block[0]=9;block[4]=block[5]=0;
     (void)fn_bbc_osword78(block);

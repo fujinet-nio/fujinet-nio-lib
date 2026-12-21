@@ -17,7 +17,7 @@
         .import _fn_bbc_open_flags
         .import _fn_bbc_arm_open_flags
         .import _fn_bbc_prepare_short_open_name
-        .import _osfind
+        .import _bbc_osfind
         .import _fn_bbc_claim_channel
         .import pusha, pushwysp, addysp
         .importzp c_sp
@@ -113,7 +113,7 @@ flags_ready:
         pla
         tax
         pla
-        jsr     _osfind
+        jsr     _bbc_osfind
         cmp     #0                      ; OSFIND's return flags do not describe A
         beq     io_error
         sta     work_byte

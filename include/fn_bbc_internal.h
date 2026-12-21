@@ -29,8 +29,8 @@
 extern char fn_bbc_open_name[FN_BBC_DIRECT_URL_MAX + 1];
 
 uint8_t __fastcall__ fn_bbc_osword78(uint8_t *block);
-unsigned char __fastcall__ osfind(unsigned char mode, const char *name);
-int __fastcall__ close_file(unsigned char channel);
+unsigned char __fastcall__ bbc_osfind(unsigned char mode, const char *name);
+int __fastcall__ bbc_close_file(unsigned char channel);
 int __fastcall__ fn_bbc_osbget(unsigned char channel);
 
 uint8_t fn_bbc_status_to_result(uint8_t status);
