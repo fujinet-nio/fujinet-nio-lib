@@ -52,6 +52,11 @@ uint8_t fn_read(fn_handle_t handle,
 #endif
     /* FujiBus header, maximal status field and 12-byte Network Read prefix. */
     if (chunk > FN_MAX_PACKET_SIZE - 22u) chunk = FN_MAX_PACKET_SIZE - 22u;
+#ifdef FN_READ_CHUNK_MAX
+    /* The transport carries less than a packet: FUJINET.SYS returns at most 512 payload
+     * bytes per call, the 12-byte Network Read prefix included. The loop fetches the rest. */
+    if (chunk > FN_READ_CHUNK_MAX) chunk = FN_READ_CHUNK_MAX;
+#endif
     req_len = fn_build_read_packet(_fn_req_buf, handle, offset, chunk);
     if (req_len == 0) {
         return FN_ERR_INVALID;

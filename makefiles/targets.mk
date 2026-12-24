@@ -111,9 +111,9 @@ TARGET_CFLAGS_msdos     :=
 TARGET_ASFLAGS_msdos    :=
 TARGET_CFLAGS_msdos-serial :=
 TARGET_ASFLAGS_msdos-serial :=
-TARGET_CFLAGS_msdos-ioctl :=
+TARGET_CFLAGS_msdos-ioctl := -DFN_READ_CHUNK_MAX=500u
 TARGET_ASFLAGS_msdos-ioctl :=
-TARGET_CFLAGS_msdos-f5 :=
+TARGET_CFLAGS_msdos-f5 := -DFN_READ_CHUNK_MAX=500u
 TARGET_ASFLAGS_msdos-f5 :=
 
 TARGET_PLATFORM_SRCS_msdos := src/platform/msdos/fn_channel_serial.c
