@@ -279,6 +279,16 @@ extern "C" {
 #endif
 #endif
 
+/**
+ * Largest payload (the bytes after the header) the transport carries, each way.
+ * fn_read() and fn_write() split larger transfers to fit. By default the packet
+ * size is the only limit; a target whose transport carries less sets it in
+ * makefiles/targets.mk.
+ */
+#ifndef FN_TRANSPORT_MAX_PAYLOAD
+#define FN_TRANSPORT_MAX_PAYLOAD (FN_MAX_PACKET_SIZE - FN_HEADER_SIZE)
+#endif
+
 /** Maximum parameters per packet */
 #define FN_MAX_PARAMS        4
 

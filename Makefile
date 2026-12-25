@@ -16,6 +16,8 @@
 # Supported targets
 # TARGETS = atari apple2 apple2enh bbc c64 coco msdos linux
 TARGETS = atari bbc bbc-clib c64 msdos-serial msdos-ioctl msdos-f5 linux amiga
+# The host tests read per-target flags from here.
+include makefiles/targets.mk
 EXTRA_TARGETS = amiga-driver palmos-serial palmos-springboard mac68k
 PALMOS_TARGETS = palmos-serial palmos-springboard
 
@@ -23,7 +25,7 @@ PALMOS_TARGETS = palmos-serial palmos-springboard
 override PROGRAM := fujinet-nio
 
 # Phony targets
-.PHONY: all clean help disk-bbc disk-bbc-clib test-legacy test-mount-resolve \
+.PHONY: all clean help disk-bbc disk-bbc-clib test-legacy test-mount-resolve test-msdos-transport-limit \
 	test-appstore-read test-list-pages test-slot-catalog test-bbc test-bbc-scripted \
 	test-bbc-real test-fuji test-wifi test-disk test-disk-context test-session test-stream-wake test-open-ext test-open-wire test-ready-wire test-write-partial test-library-link \
 	test-amiga-transport test-c64-transport test-palmos-transport test-palmos-netlib test-mac68k-transport test-atari-transport test-atari-hsio test-atari-proc test-atari-read-profile test-atari-list-pages test-atari-appkey-uri test-atari-parse-read test-atari-client-buffers test-atari-network-read test-atari-network-write test-atari-network-open test-atari-compact test-raw-transport-retry test \
@@ -222,6 +224,9 @@ test-ready-wire:
 	@echo "Running fn_ready / fn_read_available wire test..."
 	bash ./tests/run_ready_wire_test.sh
 
+test-msdos-transport-limit:
+	bash ./tests/run_msdos_transport_limit_test.sh "$(TARGET_CFLAGS_msdos-ioctl)" "$(TARGET_CFLAGS_msdos-f5)"
+
 test-large-read:
 	bash ./tests/run_large_read_wire_test.sh
 
@@ -290,7 +295,7 @@ test-release:
 
 test: test-fuji-hsio test-package-atari test-release
 
-test: test-u1mb-clear test-library-link test-legacy test-mount-resolve test-appstore-read test-list-pages test-atari-list-pages test-atari-appkey-uri test-atari-parse-read test-atari-client-buffers test-atari-network-read test-atari-network-write test-atari-network-open test-slot-catalog test-fuji test-wifi test-disk test-disk-context test-session test-stream-wake test-open-ext test-open-wire test-ready-wire test-large-read test-write-partial test-amiga-transport test-c64-transport test-palmos-transport test-palmos-netlib test-mac68k-transport test-atari-transport test-atari-hsio test-atari-proc test-atari-read-profile test-atari-compact test-raw-transport-retry
+test: test-u1mb-clear test-library-link test-legacy test-mount-resolve test-appstore-read test-list-pages test-atari-list-pages test-atari-appkey-uri test-atari-parse-read test-atari-client-buffers test-atari-network-read test-atari-network-write test-atari-network-open test-slot-catalog test-fuji test-wifi test-disk test-disk-context test-session test-stream-wake test-open-ext test-open-wire test-ready-wire test-large-read test-msdos-transport-limit test-write-partial test-amiga-transport test-c64-transport test-palmos-transport test-palmos-netlib test-mac68k-transport test-atari-transport test-atari-hsio test-atari-proc test-atari-read-profile test-atari-compact test-raw-transport-retry
 
 # Fast required change check: compile every configured target, then run the
 # host-side tests and public archive-link test. Keep this as a recipe rather

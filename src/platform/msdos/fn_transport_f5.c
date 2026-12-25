@@ -7,6 +7,10 @@
 #include "fn_platform.h"
 #include "fn_protocol.h"
 
+#if FN_TRANSPORT_MAX_PAYLOAD > FN_MSDOS_IOCTL_MAX_DATA
+#error "set FN_TRANSPORT_MAX_PAYLOAD for this target in makefiles/targets.mk"
+#endif
+
 static uint16_t last_dos_error;
 static uint8_t last_detail;
 static uint8_t last_nio_status;
