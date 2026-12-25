@@ -1,6 +1,15 @@
 #include "fn_internal.h"
 #include "fn_platform.h"
 
+/* Data bytes one Read can ask for. The packet holds the FujiBus header, a maximal
+ * status field and the 12-byte Network Read prefix; a transport may carry less,
+ * and its limit covers the prefix and the data. */
+#if FN_TRANSPORT_MAX_PAYLOAD - 12u < FN_MAX_PACKET_SIZE - 22u
+#define FN_READ_DATA_MAX (FN_TRANSPORT_MAX_PAYLOAD - 12u)
+#else
+#define FN_READ_DATA_MAX (FN_MAX_PACKET_SIZE - 22u)
+#endif
+
 static uint16_t _fn_last_read_available;
 
 uint8_t fn_read(fn_handle_t handle,
@@ -50,8 +59,7 @@ uint8_t fn_read(fn_handle_t handle,
 #else
     chunk = max_len;
 #endif
-    /* FujiBus header, maximal status field and 12-byte Network Read prefix. */
-    if (chunk > FN_MAX_PACKET_SIZE - 22u) chunk = FN_MAX_PACKET_SIZE - 22u;
+    if (chunk > FN_READ_DATA_MAX) chunk = FN_READ_DATA_MAX;
     req_len = fn_build_read_packet(_fn_req_buf, handle, offset, chunk);
     if (req_len == 0) {
         return FN_ERR_INVALID;
