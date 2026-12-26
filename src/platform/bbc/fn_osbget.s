@@ -2,7 +2,6 @@
 
         .import OSBGET
 
-        .include "oslib/os.inc"
         .include "fn_protocol.inc"
 
 ; int __fastcall__ fn_bbc_osbget(unsigned char channel)

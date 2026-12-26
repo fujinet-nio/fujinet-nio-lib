@@ -3,8 +3,6 @@
         .import OSWORD
         .importzp ptr1
 
-        .include "oslib/os.inc"
-
 ; uint8_t __fastcall__ fn_bbc_osword78(uint8_t *block)
 ;   AX = pointer to 16-byte parameter block
 _fn_bbc_osword78:
